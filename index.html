@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interaktivni vodič na hrvatskom kroz knjigu Influence Roberta B. Cialdinija: sažeci poglavlja, vježbe i kviz.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e3b35'/%3E%3Cpath d='M9 8v9a7 7 0 0 0 14 0V8' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<title>Utjecaj: interaktivni vodič kroz knjigu</title>
+<style>
+:root{--bg:#f7f9f8;--ink:#14231f;--muted:#53645f;--line:#d3dcd8;--side:#0e3b35;--side-ink:#e9f3f0;--side-muted:#a9c6bf;--acc:#c23b12;--acc-ink:#fff;--soft:#e6eeeb;--ok:#17693f;--bad:#a12a1c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101917;--ink:#e6eeeb;--muted:#9db0aa;--line:#2c3b37;--side:#0a2925;--acc:#ff8a5c;--acc-ink:#1d0d06;--soft:#1b2926;--ok:#6fd19c;--bad:#ff9c8c;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+h1,h2,h3,.num{font-family:Bahnschrift,"DIN Alternate","Arial Narrow",sans-serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,4.5vw,3.1rem);margin:0 0 .3em;outline:none}
+h2{font-size:1.4rem;margin:2em 0 .5em}
+h3{font-size:1.1rem;margin:1.3em 0 .2em}
+p{margin:0 0 .9em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav{background:var(--side);color:var(--side-ink);padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+nav .brand{display:block;font:600 1.35rem/1.2 Bahnschrift,"Arial Narrow",sans-serif;padding:0 8px 18px;background:none;border:0;text-align:left;color:inherit}
+nav ol,nav ul{list-style:none;margin:0;padding:0}
+nav ul{margin-top:16px;padding-top:16px;border-top:1px solid #ffffff2b}
+nav li button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;border-radius:6px;padding:7px 8px;line-height:1.3;color:inherit}
+nav li button:hover{background:#ffffff17}
+nav li button[aria-current]{background:var(--side-ink);color:#0e3b35}
+nav .num{flex:none;width:26px;height:26px;border:1.5px solid var(--side-muted);border-radius:50%;display:grid;place-items:center;font-size:.85rem}
+nav .done .num{background:var(--side-muted);color:#0a2925}
+nav :focus-visible{outline-color:#ffb595}
+main{padding:44px clamp(18px,5vw,72px) 120px;min-width:0}
+.wrap{max-width:720px}
+.meta{color:var(--muted);margin-bottom:1.2em}
+.str{color:var(--muted);font-size:.8em;white-space:nowrap}
+.lead{font-size:1.25rem;line-height:1.5}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:8px 16px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--side);color:var(--side-ink)}
+.choice{display:flex;flex-wrap:wrap;gap:8px;margin:.4em 0 1.4em}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 18px}
+.btn:hover{border-color:var(--muted)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+.btn[aria-pressed=true]{background:var(--side);color:var(--side-ink);border-color:var(--side)}
+.map{list-style:none;padding:0;margin:0}
+.map button{display:grid;grid-template-columns:2.2rem 1fr auto;gap:4px 10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 4px}
+.map button:hover{background:var(--soft)}
+.map strong{display:block}
+.map .st{color:var(--muted);font-size:.85rem}
+.key{font:600 clamp(1.4rem,3vw,1.8rem)/1.25 Bahnschrift,"Arial Narrow",sans-serif;color:var(--acc);margin:1.6em 0;text-wrap:balance}
+ul.txt{padding-left:1.2em;margin:0 0 1em}ul.txt li{margin-bottom:.45em}
+.box{background:var(--soft);border-radius:10px;padding:20px 22px;margin:2em 0}
+.box h2{margin-top:0}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:11px 14px}
+.opts button:not(:disabled):hover{border-color:var(--ink)}
+.opts button:disabled{cursor:default;opacity:1;color:var(--ink)}
+.opts .ok{border:2px solid var(--ok)}.opts .bad{border:2px solid var(--bad)}
+.fb{margin:10px 0 0}.fb b.g{color:var(--ok)}.fb b.b{color:var(--bad)}
+textarea{width:100%;min-height:92px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px;resize:vertical}
+label{display:block;font-weight:600;margin:1em 0 .35em}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:2em}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.cmd{position:fixed;bottom:0;left:290px;right:0;background:var(--bg);border-top:1px solid var(--line);padding:10px clamp(18px,5vw,72px)}
+.cmd form{display:flex;gap:8px;max-width:720px}
+.cmd input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px}
+.cmd output{display:block;max-width:720px;font-size:.9rem;color:var(--muted)}
+.cmd output:not(:empty){margin-bottom:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:820px){body{display:block}nav{position:static;height:auto;padding:12px}nav .brand{padding:0 4px 10px}nav ol,nav ul{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav ol .nm{display:none}nav ol button{padding:5px}nav ul{margin-top:8px;padding-top:8px}nav ul button{white-space:nowrap}.cmd{left:0}main{padding-top:28px}}
+@media print{nav,.cmd,.row,.no-print{display:none}body{display:block}}
+</style>
+</head>
+<body>
+<nav aria-label="Poglavlja"></nav>
+<main><div class="wrap" id="v"></div></main>
+<div class="cmd"><output id="msg" aria-live="polite"></output><form id="cf"><label class="sr" for="ci">Naredba</label><input id="ci" autocomplete="off" placeholder="Naredba: dalje, dublje, primjer, kviz, objasni halo efekt…"><button class="btn">Pokreni</button></form></div>
+<script>
+// Brojevi u uglatim zagradama su stranice PDF-a. Prvi odgovor u svakom pitanju (o[0]) je točan; program ih miješa.
+const POGLAVLJA = [
+{
+ t:"Uvod", en:"Introduction", p:"7–10",
+ red:"Zašto je autor tri godine glumio prodavača.",
+ bit:"Cialdini priznaje da je cijeli život bio laka meta za prodavače i skupljače priloga [7]. Zato je odlučio otkriti što nas točno navede da kažemo „da”.",
+ kako:["Prvo je radio pokuse na studentima, a onda shvatio da laboratorij nije dovoljan. Gotovo tri godine ulazio je u svijet ljudi koji žive od tuđeg pristanka: prodavača, oglašivača, skupljača priloga [8]. Javljao se na oglase za posao i učio njihove metode iznutra [9].",
+ "Našao je tisuće taktika, ali većina se svodi na šest načela: uzajamnost, dosljednost, društveni dokaz, sviđanje, autoritet i oskudicu [9]."],
+ primjeri:[], taktike:[], obrana:[],
+ tebe:{posao:"Čitaj svako poglavlje s dva pitanja: gdje ovo već koristim i je li pošteno?",obrana:"Sjeti se zadnje tri stvari na koje si pristao ili pristala, a nisi htio ili htjela. Kroz poglavlja ćeš prepoznati što je djelovalo.",znatizelja:"Knjiga je zanimljiva jer spaja pokuse i priče s terena. Prati kako se isti obrazac pojavljuje na posve različitim mjestima."},
+ zapamti:"Tisuće trikova, ali samo šest poluga.",
+ dublje:[{t:"Što je namjerno izostavio",d:"Običan osobni interes, želju da dobijemo više i platimo manje, ne računa kao sedmo načelo. Smatra ga očitim pa ga samo spominje [9]."},{t:"Zašto mu je tema važna",d:"Vjeruje da će nas ubrzan život i previše informacija sve češće tjerati da pristajemo bez razmišljanja [9]."}],
+ vjezba:{q:"Koji zahtjev zadnjih mjesec dana nisi mogao ili mogla odbiti? Što misliš, što je presudilo?",o:null},
+ izvan:["Na blagajni te pitaju želiš li zaokružiti iznos za dobrotvornu svrhu. Pristaneš u sekundi, a kasnije ne znaš ni za što je bilo."],
+ kviz:[{q:"Kako je Cialdini proučavao profesionalce uvjeravanja?",o:["Zapošljavao se i učio među njima, prikrivenog identiteta","Samo je čitao njihove priručnike","Slao im je ankete poštom"],f:"To zove sudjelujućim promatranjem [8–9]."}]
+},
+{
+ t:"Oružja utjecaja", en:"Weapons of Influence", p:"11–22",
+ red:"Zašto na jedan mali znak reagiramo automatski.",
+ bit:"Velik dio života vodimo na prečace: jedan znak pokrene gotovu reakciju. Najčešće nam to pomaže, ali tko zna koji je znak okidač, može nas pokrenuti kad želi.",
+ kako:["Životinje imaju ugrađene obrasce ponašanja koje pokreće samo jedan detalj. Cialdini to zove „klik, vrr” (click, whirr): klik uključi snimku, a ona se odvrti do kraja [12–13].",
+ "Ni ljudi nemaju vremena sve analizirati, pa se oslanjamo na pravila poput „skupo = dobro”. Ona uglavnom vrijede i zato su korisna [14–15]. Problem nastaje kad netko okidač namjerno podmetne [17]."],
+ primjeri:[
+ {t:"Pura i tvor",d:"Pura brine o svemu što pijuče poput pureta. Kad su istraživači u punjenog tvora, njezina prirodnog neprijatelja, stavili snimku pijukanja, primila ga je pod sebe. Čim je snimka stala, napala ga je [12]. Jedan je znak nadjačao sve ostalo."},
+ {t:"Riječ „jer”",d:"Ellen Langer tražila je da je ljudi puste preko reda na kopirki. Uz razlog „jer mi se žuri” pustilo ju je 94 % ljudi, a bez razloga 60 %. Uz prazan razlog „jer moram nešto kopirati” pustilo ju je čak 93 % [13–14]."},
+ {t:"Tirkizni nakit",d:"Nakit se nije prodavao pa je vlasnica ostavila poruku da se cijena prepolovi. Prodavačica je „½” pročitala kao „2” i udvostručila je. Sve se rasprodalo, jer su turisti po cijeni zaključili da je nakit dobar [11, 14]."}],
+ taktike:["Podignu cijenu pa istaknu „sniženo” na staru [17–18].","Prvo pokažu skupo, pa sve poslije izgleda jeftino: najprije odijelo, onda džemper [20].","Agent za nekretnine najprije te odvede u ruševnu i preskupu kuću, da prava zasja [21].","Dodatke za auto nude jedan po jedan, tek kad je velika cijena već dogovorena [21]."],
+ obrana:["Ovo poglavlje još nema odjeljak o obrani. Prvi korak je znati da ti obrasci postoje, jer nas neznanje čini ranjivima [16]."],
+ tebe:{posao:"Redoslijed mijenja dojam. Ako nudiš tri paketa, pokaži najskuplji prvi, ali samo ako je stvaran i ima smisla.",obrana:"Kad ti se nešto učini jeftinim, zapitaj se: jeftino u usporedbi s čime? Tko je odabrao usporedbu?",znatizelja:"Promatraj vlastiti „klik”: jedan dan bilježi odluke donesene na temelju samo jednog podatka."},
+ zapamti:"Prečac je koristan dok netko drugi ne drži okidač.",
+ dublje:[
+ {t:"Načelo kontrasta (contrast principle)",d:"Dvije stvari jedna za drugom djeluju različitije nego što jesu. Stavi jednu ruku u hladnu, a drugu u vruću vodu, pa obje u mlaku: jednoj će ista voda biti topla, drugoj hladna [19]. Trik je gotovo nemoguće primijetiti [20]."},
+ {t:"Usporedba s džiudžicuom",d:"Vješt uvjeravač ne gura. On samo preusmjeri silu koja već postoji u situaciji, pa žrtva misli da je sama odlučila [18–19]."},
+ {t:"Pismo studentice",d:"Sharon roditeljima piše o požaru, ozljedi glave i trudnoći. Na kraju prizna da je sve izmislila: samo ima loše ocjene i želi da ih vide u pravom svjetlu [21–22]."}],
+ vjezba:{q:"Trgovac ti najprije pokaže kauč od 3.000 €, a onda jedan od 1.200 €. Ovaj drugi odjednom izgleda povoljno. Što je najpametnije?",o:[
+ {t:"Usporediti kauč od 1.200 € s ponudom u drugim trgovinama",f:"Točno. Tako mijenjaš točku usporedbe koju ti je trgovac postavio."},
+ {t:"Kupiti ga, jer je razlika 1.800 €",f:"To je upravo zamka. Razlika prema skupljem kauču ne govori vrijedi li ovaj 1.200 €."},
+ {t:"Odbiti sve što trgovac pokaže",f:"Nepotrebno. Kauč je možda dobar. Problem je samo u usporedbi."}]},
+ izvan:["Na jelovniku stoji odrezak od 60 €. Gotovo ga nitko ne naručuje, ali uz njega onaj od 32 € djeluje razumno.","Aplikacija nudi pretplatu od 9,99 € mjesečno ili 59,99 € godišnje. Mjesečna je često tu da godišnja izgleda kao dobitak."],
+ kviz:[
+ {q:"Što je pokazao pokus s kopirkom?",o:["I prazan razlog uz riječ „jer” djeluje gotovo kao pravi","Ljudi puštaju samo one kojima se stvarno žuri","Razlog ne mijenja ništa"],f:"93 % s praznim razlogom prema 94 % s pravim [13–14]."},
+ {q:"Zašto prodavač odjeće prvo nudi odijelo, a tek onda džemper?",o:["Uz cijenu odijela džemper djeluje jeftinije","Odijela se brže prodaju","Kupci se umore pa kupe jeftinije"],f:"To je načelo kontrasta [20]."},
+ {q:"Kako Cialdini gleda na mentalne prečace?",o:["Nužni su i uglavnom točni, ali se mogu zlorabiti","Treba ih potpuno izbaciti","Imaju ih samo neobrazovani ljudi"],f:"Bez njih bismo stajali ukočeni i analizirali dok prilika prolazi [15]."}]
+},
+{
+ t:"Uzajamnost", en:"Reciprocation", p:"23–52",
+ red:"Zašto mala usluga stvara velik dug.",
+ bit:"Kad nam netko nešto da, osjećamo da mu moramo uzvratiti. To vrijedi i kad uslugu nismo tražili, i kad nam se ta osoba ne sviđa.",
+ kako:["Pravilo uzajamnosti (reciprocation) postoji u svim ljudskim društvima. Omogućilo je dijeljenje, trgovinu i suradnju, jer onaj tko prvi da ne gubi [24]. Zato nas od malena uče da ne budemo oni koji samo uzimaju [25].",
+ "Dug je neugodan osjećaj pa ga se želimo riješiti, ponekad i mnogo većom protuuslugom [36]. Isto vrijedi za ustupke: ako ti popustiš, i ja osjećam da trebam popustiti [37–38]."],
+ primjeri:[
+ {t:"Coca-Cola za desetak centi",d:"U pokusu Dennisa Regana „Joe” je nekim sudionicima donio Colu koju nisu tražili. Kasnije je prodavao srećke. Tko je dobio Colu, kupio je dvostruko više srećaka [25–26]. Pritom više nije bilo važno sviđa li im se Joe [26]."},
+ {t:"Izlet u zoološki vrt",d:"Studente su pitali bi li volonterski pratili maloljetne prijestupnike u zoološki vrt. Pristalo je 17 %. Kad su ih prvo pitali za dvije godine tjednog savjetovanja, pa nakon odbijanja spustili zahtjev na izlet, pristalo je 50 % [39–40]."},
+ {t:"Cvijet u zračnoj luci",d:"Pripadnici pokreta Hare Krišna prolaznicima su u ruku gurali cvijet i nisu ga htjeli uzeti natrag. Tek tada bi zamolili prilog. Mnogi su dali novac i bacili cvijet, a članica ga je pokupila iz smeća za sljedećega [27–28, 33–34]."}],
+ taktike:["Darovi uz molbu: s priloženim naljepnicama za adresu odaziv na dopis veterana skočio je s 18 % na 35 % [32].","Odbijanje pa povlačenje (rejection-then-retreat): prvo traže previše, zatim „popuste” na ono što su stvarno htjeli [38].","Traženje preporuka: „Ako već ne kupujete, dajte mi barem imena prijatelja” [41].","„Besplatan” pregled kuće koji završi prodajom skupog alarma [50]."],
+ obrana:["Ne odbijaj svaku uslugu, jer ima i iskreno velikodušnih ljudi [48–49].","Prihvati ponudu, ali je nazovi pravim imenom. Ako se pokaže da je dar bio prodajni trik, prestaje biti dar. Na uslugu se uzvraća uslugom, a na trik ne moraš ničim [49–50]."],
+ tebe:{posao:"Daj prvo nešto stvarno korisno i ne traži ništa zauzvrat. U pregovorima kreni više, ali razumno: pretjeran prvi zahtjev odbija ljude [40].",obrana:"Prije „da” zapitaj se: bih li pristao ili pristala da mi ništa nisu dali?",znatizelja:"Etiopija je 1985., usred gladi, poslala 5.000 dolara Meksiku. Razlog: Meksiko joj je pomogao 1935. [24–25]."},
+ zapamti:"Usluga traži uslugu, ali trik ne traži ništa.",
+ dublje:[
+ {t:"Zašto povlačenje djeluje dvostruko",d:"Manji zahtjev izgleda kao ustupak koji treba uzvratiti, a uz veliki izgleda i manji nego što jest [42]. Tko traži ne može izgubiti: ili dobije sve ili dobije ono što je i htio [44]."},
+ {t:"Watergate",d:"G. Gordon Liddy prvo je predložio plan od milijun dolara, pa od pola milijuna. Treći, od 250.000, bio je i dalje loš, ali je prošao jer ga nisu htjeli poslati praznih ruku [43]. Protivio se samo Frederick LaRue, jedini koji nije bio na prva dva sastanka [44]."},
+ {t:"Žrtve ostaju zadovoljne",d:"Čovjek bi očekivao ljutnju, ali tko pristane nakon povlačenja češće održi riječ (85 % prema 50 %) i češće pristane ponovno (84 % prema 43 %) [46]. Osjeća se odgovornijim i zadovoljnijim dogovorom [46]."}],
+ vjezba:{q:"Majstor ti besplatno pregleda klima-uređaj i kaže da hitno trebaš novi, baš kod njega. Neugodno ti je odbiti jer je pregled bio besplatan. Što bi rekao Cialdini?",o:[
+ {t:"Pregled je bio dio prodaje, pa ne dugujem ništa. Odlučit ću prema ponudi.",f:"Točno. Preimenuješ dar u prodajni alat i dug nestaje [50]. Novi uređaj i dalje možeš kupiti ako ti treba."},
+ {t:"Kupit ću barem nešto malo, da budemo kvit.",f:"Tu pravilo još radi umjesto tebe. Na prodajnu taktiku ne moraš uzvratiti."},
+ {t:"Ubuduće neću primati ništa besplatno.",f:"Pretjerano. Autor upozorava da time vrijeđaš i poštene ljude [49]."}]},
+ izvan:["Na tržnici ti daju kušati sir i pršut. Nakon trećeg komada teško je otići bez kupnje.","Kolega te pita možeš li preuzeti cijeli projekt. Kad odbiješ, pita možeš li samo prezentaciju. Možda je od početka htio baš nju."],
+ kviz:[
+ {q:"Što se u Reganovu pokusu dogodilo s utjecajem simpatije kad je Joe donio Colu?",o:["Nestao je: kupovali su i oni kojima se nije sviđao","Udvostručio se","Kupovali su samo oni kojima se sviđao"],f:"Osjećaj duga nadjačao je simpatiju [26]."},
+ {q:"Kada taktika „odbijanje pa povlačenje” ne uspijeva?",o:["Kad je prvi zahtjev toliko pretjeran da djeluje neozbiljno","Kad je drugi zahtjev i dalje velik","Kad se ljudi ne poznaju"],f:"Tada povlačenje ne izgleda kao pravi ustupak [40]."},
+ {q:"Što autor savjetuje kad shvatiš da je dar bio trik?",o:["U sebi ga preimenuj u prodajni alat","Vrati ga uz ispriku","Uzvrati nečim manjim"],f:"Pravilo ne traži da na trik odgovoriš uslugom [49–50]."}]
+},
+{
+ t:"Obveza i dosljednost", en:"Commitment and Consistency", p:"53–96",
+ red:"Zašto malo „da” vodi u veliko.",
+ bit:"Kad jednom zauzmemo stav, želimo ostati u skladu s njim. Zato i sitan pristanak može promijeniti kako vidimo sebe i na što ćemo pristati poslije.",
+ kako:["Dosljednost (consistency) cijenimo jer je znak razuma i poštenja, a nedosljedni ljudi djeluju zbunjeno ili dvolično [55]. Usto nam štedi razmišljanje: odluka je pala, idemo dalje [56].",
+ "Okidač je obveza (commitment). Najjača je kad je aktivna, javna i traži trud, a posebno kad mislimo da smo je sami izabrali [80–81]. Tada oko nje sami gradimo nove razloge, pa odluka stoji i kad prvi razlog nestane [85]."],
+ primjeri:[
+ {t:"Velika ploča u dvorištu",d:"Stanovnike su pitali smiju li im u dvorište postaviti golem i ružan znak „Vozite oprezno”. Većina, 83 %, odbila je. Ali među onima koji su dva tjedna ranije prihvatili malen znak od nekoliko centimetara pristalo je 76 % [65]."},
+ {t:"Krađa na plaži",d:"Istraživači su glumili krađu radija. Lopova je zaustavilo 4 od 20 ljudi. Kad je vlasnik prije toga samo zamolio „pripazite mi na stvari”, zaustavilo ga je 19 od 20 [55]."},
+ {t:"Zabranjeni robot",d:"Dječacima je rečeno da se ne igraju robotom. Kad je uz zabranu išla ozbiljna prijetnja, šest tjedana poslije robota je biralo 77 % onih koji su se igrali. Bez prijetnje samo 33 % [82–83]. Bez vanjskog pritiska pravilo su prihvatili kao svoje."}],
+ taktike:["Noga u vratima (foot-in-the-door): sitna narudžba ili potpis, pa sve veći zahtjevi [64–65].","Niska lopta (lowball): odlična cijena dok ne odlučiš, a onda „greška u izračunu” [85].","Traže da sam napišeš ili ispuniš ugovor, jer se onda rjeđe predomisliš [71].","Anketa u kojoj se hvališ, pa ponuda skrojena po tvojim odgovorima [90–91]."],
+ obrana:["Slušaj želudac: stegne se kad shvatiš da te guraju u nešto što ne želiš [90].","Kad trbuh šuti, pitaj se: „Znajući ovo što sad znam, bih li opet isto odlučio ili odlučila?” Vjeruj prvom osjećaju, prije nego što stignu opravdanja [94].","Slobodno to i reci naglas: neću pristati samo zato što sam prije nešto rekao ili rekla [92]."],
+ tebe:{posao:"Traži mali, dobrovoljan i jasan prvi korak. Svoje ciljeve zapiši, jer zapisano više obvezuje [70–71].",obrana:"Oprezno s bezazlenim pristancima. Cialdini zbog toga rijetko potpisuje peticije, čak i kad se slaže [66].",znatizelja:"Kladitelji su sigurniji u svog konja odmah nakon uplate nego trenutak prije nje. Konj se nije promijenio [53]."},
+ zapamti:"Dosljednost je vrlina, osim kad braniš odluku koju danas ne bi donio ili donijela.",
+ dublje:[
+ {t:"Snaga napisane riječi",d:"U zarobljeničkim logorima u Koreji od američkih su vojnika tražili sitne pisane izjave, npr. da SAD nije savršen, pa korak po korak sve više [64]. Napisano ostaje kao dokaz i drugima i samom autoru [68]."},
+ {t:"Zašto mala nagrada veže jače",d:"Nagrade na logorskim natječajima bile su namjerno male. Kad je nagrada velika, možemo reći da smo to radili zbog nje. Kad je mala, zaključimo da u to vjerujemo [81]."},
+ {t:"Teška inicijacija",d:"Studentice koje su prošle neugodan prijem u dosadnu grupu ocijenile su je vrijednijom od onih koje su ušle lako [78]. Ono za što smo se namučili više cijenimo [79]."},
+ {t:"Niska lopta za dobru svrhu",d:"Kućanstvima u Iowi obećali su objavu imena u novinama ako štede plin. Uštedjela su 12,2 %. Kad je obećanje povučeno, štednja je porasla na 15,5 % [87–88]."}],
+ vjezba:{q:"Dogovoriš auto za 14.000 €, ispuniš papire, a prodavač se vrati: „Šef ne da, mora biti 14.900 €.” Što je najbolja provjera?",o:[
+ {t:"Bih li kupio ili kupila ovaj auto da je od početka stajao 14.900 €?",f:"Točno. To je autorovo pitanje primijenjeno na kupnju: odlučuješ ispočetka, s onim što sada znaš [94]."},
+ {t:"Koliko sam vremena već potrošio ili potrošila?",f:"Potrošeno vrijeme samo pojačava osjećaj obveze. Ne govori je li auto dobar izbor."},
+ {t:"900 € nije puno prema cijeni auta.",f:"To je kontrast iz 1. poglavlja, a u knjizi upravo na to računa trik s niskom loptom [85–86]."}]},
+ izvan:["Besplatno probno razdoblje traži da prvo postaviš profil i ciljeve. Nakon toga teže odustaješ, jer je već „tvoje”.","Prijateljima kažeš da od siječnja trčiš tri puta tjedno. Javna obveza sad radi za tebe."],
+ kviz:[
+ {q:"Što je „niska lopta”?",o:["Povoljan uvjet koji nakon odluke uklone","Vrlo niska ponuda kupca","Mali zahtjev prije velikoga"],f:"Odluka stoji jer si u međuvremenu pronašao ili pronašla druge razloge [85–86]."},
+ {q:"Zašto se blaga zabrana robota pokazala trajnijom?",o:["Dječaci su odluku pripisali sebi, a ne kazni","Bojali su se veće kazne","Zaboravili su na robota"],f:"Bez jakog vanjskog pritiska preuzeli su odgovornost za izbor [83]."},
+ {q:"Koje pitanje autor preporučuje kad sumnjaš da si zapeo ili zapela u lošoj odluci?",o:["Bih li, znajući ovo sada, opet isto izabrao ili izabrala?","Što će drugi misliti ako odustanem?","Koliko sam već uložio ili uložila?"],f:"I vjeruj prvom osjećaju [94]."}]
+},
+{
+ t:"Društveni dokaz", en:"Social Proof", p:"97–135",
+ red:"Zašto gledamo što rade drugi.",
+ bit:"Kad ne znamo što je ispravno, gledamo druge. To je obično pametno, ali nas prevari kad je dokaz lažan ili kad svi samo gledaju jedni druge.",
+ kako:["Društveni dokaz (social proof) znači da neko ponašanje smatramo ispravnijim što ga više ljudi čini [98]. Uglavnom tako radimo manje pogrešaka.",
+ "Najjači je u dva slučaja: kad smo nesigurni i kad su drugi slični nama [117, 126]."],
+ primjeri:[
+ {t:"Dim ispod vrata",d:"Kad je osoba bila sama, dim je prijavilo 75 % ljudi. U skupini od troje prijavilo ga je 38 %. Ako su dvoje bili glumci koji ga ignoriraju, samo 10 % [112]. Svatko je iz tuđeg mira zaključio da nema opasnosti."},
+ {t:"Izgubljeni novčanik",d:"Prolaznici na Manhattanu nalazili su novčanik s pismom prethodnog nalaznika koji ga je htio vratiti. Kad je pismo zvučalo kao da ga je pisao netko sličan njima, vratilo ga je 70 %. Kad je pisac djelovao drukčije, 33 % [117–118]."},
+ {t:"Djeca i psi",d:"Djeca koja su se bojala pasa gledala su dječaka kako se s psom igra 20 minuta dnevno. Nakon četiri dana 67 % ih je bilo spremno ostati samo s psom u ogradici [100]."}],
+ taktike:["Snimljeni smijeh u serijama, koji djeluje i kad znamo da je lažan [98].","Napojnica koju je u čašu stavio sam konobar [99].","Red pred klubom u kojem ima mjesta [100].","„Najprodavanije” i izjave „običnih ljudi” koje su odglumili glumci [100, 130]."],
+ obrana:["Budi na oprezu kad je dokaz očito namješten: lažni redovi, glumljene izjave, plaćeni pljesak [128–130].","Društveni dokaz je poput autopilota. Koristan je dok su podaci točni, a kad vidiš lažan podatak, preuzmi upravljanje [128, 130]."],
+ tebe:{posao:"Pokaži stvarne korisnike slične osobi kojoj se obraćaš. Sličnost djeluje jače od slavnog imena, ali izjave moraju biti prave.",obrana:"Kod recenzija pitaj: jesu li to stvarni ljudi i jesu li u situaciji kao ja?",znatizelja:"Već 1820. dvojica su Parižana prodavala pljesak opernim kućama. Poslije je u novinama izlazio i cjenik [128–129]."},
+ zapamti:"Ako svi gledaju druge, možda nitko ne gleda što se stvarno događa.",
+ dublje:[
+ {t:"Pluralističko neznanje (pluralistic ignorance)",d:"U nejasnoj situaciji svatko krišom provjerava druge i trudi se djelovati smireno. Zato svi zaključe da je sve u redu [112]. Kad je hitnost jasna, ljudi pomažu gotovo uvijek [113]."},
+ {t:"Ako ti ikad zatreba pomoć",d:"Ne viči općenito. Pokaži na jednu osobu i reci točno što treba: „Vi, u plavoj jakni, zovite hitnu” [115]. Cialdini je to iskoristio nakon vlastite prometne nesreće i pomoć je stigla odmah [116]. Ovo smatra možda najvažnijim savjetom u knjizi."},
+ {t:"Sekta koja je čekala potop",d:"Kad se proročanstvo o potopu nije ispunilo, sljedbenici nisu odustali, nego su prvi put počeli uvjeravati druge [106]. Previše su žrtvovali da bi priznali pogrešku, pa im je trebalo da i drugi povjeruju [107]."}],
+ vjezba:{q:"Na autobusnoj stanici čovjek sjedi na podu i teško diše. Desetak ljudi stoji i gleda u mobitele. Što znači njihov mir?",o:[
+ {t:"Vrlo malo: možda svi čekaju da netko drugi reagira. Prilazim i pitam treba li pomoć.",f:"Točno. Tuđi mir nije dokaz da je sve u redu [112]. Čim jedna osoba krene, drugi se lakše pridruže [116]."},
+ {t:"Da je vjerojatno sve u redu, inače bi netko već pomogao.",f:"To je pluralističko neznanje. I drugi zaključuju isto, gledajući tebe."},
+ {t:"Da ljude u gradu nije briga.",f:"Istraživanja govore drukčije: ljudi su nesigurni, a ne okrutni [114]."}]},
+ izvan:["Na stranici za rezervacije piše „23 osobe upravo gledaju ovaj smještaj”. Možda je istina, ali ne govori ništa o kvaliteti sobe.","U nepoznatom gradu biraš restoran pun ljudi. To je dobar prečac, osim ako su svi turisti koji su zaključili isto."],
+ kviz:[
+ {q:"Kada je društveni dokaz najjači?",o:["Kad smo nesigurni, a drugi su nam slični","Kad smo stručnjaci za temu","Kad smo sami"],f:"Nesigurnost i sličnost dva su glavna uvjeta [117, 126]."},
+ {q:"Kako najbolje zatražiti pomoć u gužvi?",o:["Pokazati na jednu osobu i dati joj točan zadatak","Glasno vikati svima","Čekati da netko priđe"],f:"Tako uklanjaš nesigurnost i dijeljenje odgovornosti [115–116]."},
+ {q:"Zašto TV kuće koriste snimljeni smijeh?",o:["Publika se uz njega više smije, osobito slabijim šalama","Publika ga voli","Jeftiniji je od glumaca"],f:"Ljudi kažu da ga ne vole, ali ipak djeluje [97–98]."}],
+ napomena:"Izvan knjige: Cialdini prepričava slučaj Kitty Genovese s 38 pasivnih svjedoka [109]. Kasnija istraživanja pokazala su da je ta novinska priča bila pretjerana. Pokusi o promatračima ne ovise o njoj."
+},
+{
+ t:"Sviđanje", en:"Liking", p:"136–166",
+ red:"Zašto teško odbijamo drage ljude.",
+ bit:"Radije pristajemo onima koji nam se sviđaju. Zato se profesionalci najprije potrude da nam budu dragi, a tek onda nešto traže.",
+ kako:["Sviđanje (liking) grade nekoliko stvari: privlačan izgled, sličnost, komplimenti, poznatost i suradnja te povezanost s ugodnim stvarima [139–143, 157].",
+ "Većina toga djeluje a da ne primijetimo. Lijepima automatski pripisujemo pamet i poštenje, što se zove halo efekt (halo effect) [139]."],
+ primjeri:[
+ {t:"Tupperware zabava",d:"Prodaje predstavnica, ali poziva prijateljica, koja od prodaje ima dio zarade. Istraživači su utvrdili da veza s domaćicom dvostruko više utječe na kupnju nego sam proizvod [137]."},
+ {t:"„Sviđate mi se”",d:"Joe Girard, rekorder u prodaji automobila, svakog je mjeseca slao čestitku na više od 13.000 adresa bivših kupaca. Na svakoj je pisalo samo: „Sviđate mi se” [138, 142]."},
+ {t:"Laskanje djeluje i kad je lažno",d:"Muškarcima je netko tko je trebao uslugu govorio samo pohvale. Bio im je najdraži, iako su znali da ima korist od toga i čak kad pohvale nisu bile točne [142]."}],
+ taktike:["Spominju zajedničkog prijatelja: „On mi je predložio da vas nazovem” [138].","Pronađu ili izmisle sličnost: isti hobi, isti rodni kraj [141].","Oponašaju tvoje držanje i način govora [141].","Dobar i loš policajac: prodavač koji se „bori” za tebe protiv svog šefa [150–152]."],
+ obrana:["Ne pokušavaj otkriti svaki trik. Prati samo rezultat: sviđa li mi se ova osoba više nego što bi trebala nakon tako kratkog vremena? [164]","Ako da, odvoji osobu od ponude. S parkirališta ćeš odvesti auto, a ne prodavača [165]."],
+ tebe:{posao:"Traži stvarne zajedničke točke i pohvali samo ono što misliš. Pokaži da radite na istom cilju.",obrana:"Prije velike kupnje zamisli da istu ponudu daje netko neugodan. Bi li je i dalje uzeo ili uzela?",znatizelja:"Svoje lice više voliš u zrcalu, a prijatelji ga više vole na fotografiji. Svatko bira verziju na koju je navikao [143]."},
+ zapamti:"Kupuješ auto, a ne prodavača.",
+ dublje:[
+ {t:"Koliko vrijedi izgled",d:"U Kanadi su privlačni kandidati dobili više od dva i pol puta više glasova, a 73 % birača odlučno je tvrdilo da izgled nije utjecao [139]. U pensilvanijskoj studiji zgodni su optuženici dvostruko češće izbjegli zatvor [140]."},
+ {t:"Poznavanje nije dovoljno",d:"Češći susreti stvaraju simpatiju samo u ugodnim uvjetima. Uz natjecanje i sukob učinak je suprotan [144]. Kad su učenici morali surađivati, jer je svatko imao dio gradiva, bilo je više prijateljstava i manje predrasuda [148]."},
+ {t:"Povezanost",d:"Ljudima su se više svidjele političke izjave koje su čuli dok su jeli, a da toga nisu bili svjesni [156]. Iz istog razloga vremensku prognozu zamjeramo onome tko je čita [152]."}],
+ vjezba:{q:"Agentica za nekretnine je iz tvog kvarta, smiješna je i već te branila pred vlasnikom. Stan je u redu, ali skup. Što napraviti prvo?",o:[
+ {t:"Na papir napisati prednosti i mane stana, bez agentice.",f:"Točno. Odvajaš osobu od ponude [165]. Agentica smije ostati draga."},
+ {t:"Prestati joj vjerovati, jer očito manipulira.",f:"Možda je jednostavno draga. Autor kaže da bi to bilo nepošteno, a i tebi bi moglo naškoditi [164]."},
+ {t:"Pristati, jer se bori za mene.",f:"Možda se bori, ali ta je simpatija iz razgovora, ne iz stana."}]},
+ izvan:["Influencerica koju pratiš godinama preporučuje kremu. Čini se kao savjet prijateljice, iako te ne poznaje.","Frizerka te pita za djecu i pamti imena. Kad predloži skuplji tretman, teže je reći ne."],
+ kviz:[
+ {q:"Na što se autor savjetuje usredotočiti u obrani od sviđanja?",o:["Na osjećaj da nam se netko sviđa više nego što je očekivano","Na popis svih prodajnih trikova","Na izbjegavanje simpatičnih prodavača"],f:"Pratiš učinak, a ne uzroke [164]."},
+ {q:"Što je halo efekt?",o:["Jedna dobra osobina boji cijeli dojam o osobi","Ljudi vole one koji su im slični","Pohvala djeluje samo ako je istinita"],f:"Privlačnima tako pripisujemo i pamet i poštenje [139]."},
+ {q:"Zašto trik s dobrim i lošim policajcem djeluje?",o:["Osumnjičeni povjeruje da je netko na njegovoj strani","Loš policajac ima više dokaza","Policajci se izmjenjuju pa se osumnjičeni umori"],f:"Uz to rade i strah, kontrast i uzajamnost [152]."}]
+},
+{
+ t:"Autoritet", en:"Authority", p:"167–187",
+ red:"Zašto slušamo titule i uniforme.",
+ bit:"Od malena nas uče slušati autoritet i to se uglavnom isplati. Zato često poslušamo bez razmišljanja, čak i kad vidimo samo njegov simbol.",
+ kako:["Autoritet (authority) drži društvo na okupu, a stručnjaci obično znaju više od nas [173]. Zato je poslušnost dobar prečac.",
+ "Nevolja je što jednako reagiramo na vanjske znakove: titulu, odjeću i skupe stvari. Njih je lako lažirati [175–176]. K tome jako podcjenjujemo koliko na nas djeluju [182]."],
+ primjeri:[
+ {t:"Milgramov pokus",d:"Sudionici su mislili da drugoj osobi daju sve jače strujne udare. Iako je ona molila da prestanu, oko dvije trećine išlo je do kraja, do 450 volti, jer je tako tražio istraživač [169]. Udari su bili lažni, a žrtva glumac. Psihijatri su predviđali da će do kraja ići otprilike jedan od tisuću [169–170]."},
+ {t:"Telefonski „liječnik”",d:"Nepoznat glas predstavio se kao liječnik i medicinskim sestrama naložio dvostruko više od najveće dopuštene doze neodobrenog lijeka. U 95 % slučajeva krenule su ga dati, pa ih je promatrač zaustavio [178]."},
+ {t:"Uniforma na ulici",d:"Čovjek je prolaznicima govorio da strancu daju sitniš za parkiranje. U običnoj odjeći poslušalo ga je 42 %, a u uniformi zaštitara 92 % [180]."}],
+ taktike:["Glumac iz liječničke serije reklamira kavu bez kofeina [175].","Prevaranti u odijelu i lažnoj uniformi glume bankovnog inspektora i zaštitara [180–181].","Odijelo: za prolaznikom u odijelu preko crvenog je krenulo tri i pol puta više ljudi [180].","Priznaju malu manu da bi im vjerovao ili vjerovala u važnijem [184]."],
+ obrana:["Prvo pitanje: je li ova osoba stvarno stručnjak, i to baš za ovo? [183]","Drugo pitanje: koliko iskrenosti ovdje mogu očekivati, odnosno što dobiva ako pristanem? [184]"],
+ tebe:{posao:"Pokaži stvarnu i relevantnu stručnost. Poštenim spominjanjem slabosti ponude gradiš povjerenje [184].",obrana:"Kad te nazove „banka” ili „policija”, prekini i nazovi službeni broj. U knjizi žrtve to nisu provjerile ni jednim pozivom [181].",znatizelja:"Istog su čovjeka studenti procijenili višim što su mu dali višu titulu. Kao „profesor” dobio je oko šest centimetara u odnosu na „studenta” [177]."},
+ zapamti:"Pitaj: stručnjak za što i u čiju korist?",
+ dublje:[
+ {t:"Što je u Milgramovu pokusu presudilo",d:"Kad je istraživač tražio prekid, a žrtva nastavak, svi su stali. Kad su se dva istraživača posvađala, sudionici su pokušali otkriti tko je glavni, a zatim prekinuli [171]. Slušali su autoritet, nisu bili okrutni."},
+ {t:"Konobar Vincent",d:"Velikom bi društvu šapnuo da jelo večeras nije najbolje i preporučio nešto malo jeftinije. Tako je ispao i stručan i pošten, pa su mu prepustili izbor skupog vina i deserta [185–186]."},
+ {t:"Luksuzni auto na zelenom",d:"Kad je ispred njih na zeleno stajao skup auto, 50 % vozača uopće nije potrubilo. Kod starog i jeftinog trubili su gotovo svi [181–182]."}],
+ vjezba:{q:"U videu čovjek u bijeloj kuti, „dr. Marko”, preporučuje dodatak prehrani s poveznicom za kupnju. Što prvo provjeriti?",o:[
+ {t:"Je li stvarno liječnik u tom području i zarađuje li na prodaji.",f:"Točno, to su oba autorova pitanja odjednom: stručnost i iskrenost [183–184]."},
+ {t:"Koliko pregleda ima video.",f:"To je društveni dokaz iz 4. poglavlja. Ne govori je li stručnjak."},
+ {t:"Djeluje li smireno i uvjerljivo.",f:"Baš to prevaranti najbolje odglume. Traži dokaze, a ne dojam."}]},
+ izvan:["E-poruka od „direktora” hitno traži uplatu na novi račun. Titula i žurba zajedno isključe provjeru.","Pasta za zube s natpisom „preporučuju stomatolozi”. Koji, koliko njih i tko ih je pitao?"],
+ kviz:[
+ {q:"Koliko je sudionika u Milgramovu pokusu išlo do kraja?",o:["Oko dvije trećine","Jedan do dva posto","Točno polovica"],f:"Stručnjaci su očekivali daleko manje [169–170]."},
+ {q:"Koja su tri simbola autoriteta iz knjige?",o:["Titula, odjeća i statusni predmeti","Glas, visina i godine","Znanje, iskustvo i diploma"],f:"Djeluju i bez stvarne stručnosti iza sebe [176]."},
+ {q:"Zašto prodavač sam spomene malu manu proizvoda?",o:["Da djeluje pošteno pa mu vjeruješ u važnijem","Jer mora po zakonu","Da te odgovori od kupnje"],f:"Mana je sporedna i lako je nadjačaju prednosti [184]."}]
+},
+{
+ t:"Oskudica", en:"Scarcity", p:"188–213",
+ red:"Zašto više želimo ono što nestaje.",
+ bit:"Prilike nam se čine vrednijima kad ih je teže dobiti. Mogućnost gubitka pokreće nas jače od jednako velikog dobitka.",
+ kako:["Oskudica (scarcity) ima dva izvora snage. Prvi je prečac: rijetke stvari često jesu bolje [193]. Drugi je psihološki otpor (psychological reactance): kad nam netko suzi izbor, branimo svoju slobodu tako da to želimo još više [194].",
+ "Najjača je kad je nešto tek odnedavno rijetko i kad se za to natječemo s drugima [203, 207]."],
+ primjeri:[
+ {t:"Keksi iz staklenke",d:"Isti keks ljudi su ocijenili poželjnijim kad su u staklenci bila dva nego kad ih je bilo deset [203]. Najpoželjniji je bio kad su ga drugi razgrabili [207]. Ali nitko nije rekao da je ukusniji [210]."},
+ {t:"Rijetka vijest o rijetkoj govedini",d:"Kupci koji su čuli da će govedine uskoro nedostajati naručili su više nego dvostruko. Oni kojima je rečeno i da je ta informacija povjerljiva naručili su šest puta više [202]."},
+ {t:"Dražba za film",d:"Televizija ABC platila je 3,3 milijuna dolara za jedno prikazivanje filma i računala na gubitak od milijun. Bila je to prva otvorena dražba među mrežama. Čelnik CBS-a poslije je opisao kako ga je ponijela groznica i kako mu je laknulo kad je izgubio [208–209]."}],
+ taktike:["Ograničena količina: „Ostalo ih je još pet” [190].","Rok: „Samo danas” ili „Ne mogu se više vratiti” [191, 193].","„Upravo smo prodali zadnji”, pa ga ipak pronađu čim obećaš da ćeš kupiti [190–191].","Izmišljen drugi kupac [207]."],
+ obrana:["Uzbuđenje je signal. Kad osjetiš žurbu i nemir, stani i smiri se, jer tada najlošije razmišljamo [209–210, 213].","Onda se pitaj: želim li ovo imati ili koristiti? Ako želiš koristiti, sjeti se da rijetki keksi nisu bili ukusniji [211, 213]."],
+ tebe:{posao:"Ako je rok ili količina stvarno ograničena, reci to jasno i objasni što se propušta. Izmišljena oskudica ruši povjerenje.",obrana:"Uvedi pravilo: kad ponuda vrijedi „samo sada”, čekaš do sutra. Prava potreba preživi noć.",znatizelja:"Dvogodišnji dječaci tri su puta brže posegnuli za igračkom iza visoke prepreke nego za onom do koje su lako mogli [195]."},
+ zapamti:"Rijetko nije isto što i dobro.",
+ dublje:[
+ {t:"Zabranjeno postaje uvjerljivije",d:"Studenti koji su čuli da je zabranjen govor protiv mješovitih domova počeli su se više slagati s njim, a nisu ga ni čuli [199]. Porota kojoj je sudac naložio da zanemari podatak o osiguranju dosudila je još veću odštetu [201]."},
+ {t:"Gubitak stečene slobode",d:"Pobune češće izbijaju kad se poboljšanje naglo prekine nego kad je oduvijek loše [204]. Slično je i s djecom: pravila koja vrijede samo ponekad izazivaju više otpora [206]."},
+ {t:"Bratova prodaja automobila",d:"Cialdinijev brat sve je kupce naručio u isto vrijeme. Čim bi stigao drugi, prvi je prestao tražiti mane i počeo se bojati da će izgubiti auto [211–212]."}],
+ vjezba:{q:"Web-trgovina: „Još 2 komada! Popust istječe za 08:43.” Tenisice ti se sviđaju, a srce ubrza. Koji je najbolji idući korak?",o:[
+ {t:"Zastati i pitati se bih li ih nosio ili nosila i po ovoj cijeni kupio ili kupila bez odbrojavanja.",f:"Točno, to su oba koraka: smiri se, pa razdvoji imati od koristiti [213]."},
+ {t:"Brzo kupiti, pa ih vratiti ako se predomislim.",f:"Nakon kupnje proradi dosljednost iz 3. poglavlja, pa ih je teže vratiti nego što misliš."},
+ {t:"Nikad ne kupovati na popustu.",f:"Ne treba. Ako ti trebaju i cijena je dobra, popust je samo popust."}]},
+ izvan:["Ulaznice za koncert: red na internetu, odbrojavanje i još 4 mjesta. Na kraju platiš više nego što si planirao ili planirala.","Roditelji zabrane jednu igru i ona odmah postane najzanimljivija."],
+ kviz:[
+ {q:"Kakvi su bili rijetki keksi u usporedbi s ostalima?",o:["Poželjniji, ali ne i ukusniji","Ukusniji i poželjniji","Ukusniji, ali manje poželjni"],f:"Užitak je u posjedovanju rijetkoga, a ne u korištenju [210]."},
+ {q:"Koja oskudica djeluje najjače?",o:["Nova, nastala jer su i drugi htjeli isto","Ona koja je oduvijek postojala","Ona nastala slučajnom pogreškom"],f:"Pad iz obilja i natjecanje daju najjači učinak [203, 207]."},
+ {q:"Što je psihološki otpor?",o:["Jače želimo ono u čemu nam ograniče slobodu","Odbijamo sve što je skupo","Umor od previše izbora"],f:"Teorija Jacka Brehma [194]."}]
+},
+{
+ t:"Epilog: Trenutni utjecaj", en:"Instant Influence", p:"215–220",
+ red:"Zašto ćemo prečace trebati sve više.",
+ bit:"Svijet je prebrz da bismo sve analizirali, pa prečace trebamo sve više. Zato ih vrijedi braniti od onih koji ih lažiraju.",
+ kako:["Kad smo umorni, u žurbi ili nesigurni, oslanjamo se na jedan jedini podatak [217]. Tehnologija donosi informacije brže nego što ih možemo obraditi, pa će toga biti sve više [218–219].",
+ "Pošten prodavač nije neprijatelj. Ako istinito kaže da je pasta za zube najprodavanija, pomaže nam. Neprijatelj je onaj tko lažira znak [219–220]."],
+ primjeri:[{t:"Zappa i drvena noga",d:"Voditelj Joe Pine Franku Zappi je rekao da ga duga kosa čini djevojkom. Zappa je odgovorio da onda Pinea drvena noga čini stolom [216]. Jedan podatak nije cijela slika."}],
+ taktike:[],
+ obrana:["Uzvrati onima koji varaju: ne kupuj, napusti lažni red, reci drugima zašto [220]."],
+ tebe:{posao:"Granica je jednostavna: ističi istinite znakove i nikad ih ne izmišljaj.",obrana:"Važne odluke ne donosi umoran, gladan ili u žurbi. Tada prečaci odlučuju umjesto tebe.",znatizelja:"Knjiga ove brige veže uz kabelsku televiziju i osobna računala. Zamisli isto uz današnji mobitel."},
+ zapamti:"Čuvaj svoje prečace i kazni one koji ih lažiraju.",
+ dublje:[],
+ vjezba:{q:"Koji se od šest principa najčešće koristi na tebi? Po čemu ćeš ga idući put prepoznati?",o:null},
+ izvan:["Kupljene recenzije štete i poštenim trgovcima, jer nakon njih više ne vjeruješ ni pravima."],
+ kviz:[{q:"Koga autor smatra pravim protivnikom?",o:["One koji lažiraju znakove na koje se oslanjamo","Sve prodavače","Sve koji žele zaraditi"],f:"Zarada nije problem, problem je krivotvorenje [219–220]."}]
+}];
+
+const POJMOVI = [
+ ["Klik, vrr","click, whirr","Automatska reakcija: jedan znak uključi gotov obrazac ponašanja, kao da pustiš snimku.",1],
+ ["Okidač","trigger feature","Jedan detalj koji pokreće cijelu reakciju, npr. pijukanje kod pure ili riječ „jer” kod ljudi.",1],
+ ["Kontrast","contrast principle","Druga stvar djeluje drukčije ovisno o tome što si vidio ili vidjela prije nje.",1],
+ ["Uzajamnost","reciprocation","Osjećaj da moramo uzvratiti ono što smo dobili.",2],
+ ["Odbijanje pa povlačenje","rejection-then-retreat","Najprije se traži previše, a onda se „popusti” na ono što se stvarno želi.",2],
+ ["Obveza","commitment","Stav ili pristanak koji poslije osjećamo potrebu opravdati.",3],
+ ["Dosljednost","consistency","Želja da se ponašamo u skladu s onim što smo već rekli ili učinili.",3],
+ ["Noga u vratima","foot-in-the-door","Mali zahtjev koji otvara put većemu.",3],
+ ["Niska lopta","lowball","Povoljan uvjet navede te na odluku, a zatim ga uklone.",3],
+ ["Društveni dokaz","social proof","Ispravno je ono što rade drugi, osobito oni slični nama.",4],
+ ["Pluralističko neznanje","pluralistic ignorance","Svi gledaju jedni druge, nitko ne reagira i svi zaključe da je sve u redu.",4],
+ ["Sviđanje","liking","Lakše pristajemo onima koji su nam dragi.",5],
+ ["Halo efekt","halo effect","Jedna dobra osobina uljepša cijelu sliku o osobi.",5],
+ ["Povezanost","association","Dojam o jednoj stvari prelazi na drugu koja se pojavi uz nju.",5],
+ ["Autoritet","authority","Sklonost da poslušamo stručnjake i nadređene, ali i njihove simbole.",6],
+ ["Oskudica","scarcity","Manje dostupno djeluje vrednije.",7],
+ ["Psihološki otpor","psychological reactance","Kad nam ograniče izbor, jače želimo baš to.",7]
+];
+
+const PRINCIPI = [
+ ["Uzajamnost","Dobio ili dobila sam nešto","Dar ili „ustupak” prije molbe","Preimenuj trik: to nije dar, nego prodaja",2],
+ ["Obveza i dosljednost","Već sam rekao ili rekla „da”","Mali pristanak, pa veći; niska lopta","Bih li danas opet isto odlučio ili odlučila?",3],
+ ["Društveni dokaz","Drugi to rade","Lažni redovi, namještene izjave","Je li dokaz stvaran i jesu li ti ljudi kao ja?",4],
+ ["Sviđanje","Draga mi je ta osoba","Komplimenti, sličnost, zajednički prijatelj","Odvoji osobu od ponude",5],
+ ["Autoritet","Titula, uniforma, status","Glumljeni stručnjak","Stručnjak za što i u čiju korist?",6],
+ ["Oskudica","Uskoro nestaje","Rok, zadnji komad, drugi kupac","Smiri se: želim li imati ili koristiti?",7]
+];
+
+const POUKE = {
+ posao:["Daj prvi nešto stvarno korisno, bez skrivenog računa.","Traži mali i dobrovoljan prvi korak umjesto velikog skoka.","Pokaži stvarne ljude slične osobi kojoj se obraćaš.","Priznaj manu ponude, jer iskrenost u malome gradi povjerenje u velikome.","Rok i količinu spominji samo kad su istiniti."],
+ obrana:["Na trik ne duguješ uslugu.","Prethodni „da” ne obvezuje te na sljedeći.","Tuđi mir i tuđa gužva nisu dokaz.","Odvoji osobu, titulu i uniformu od same ponude.","Žurba i uzbuđenje znak su da staneš."],
+ znatizelja:["Većinu odluka donosimo na temelju jednog znaka i to je uglavnom u redu.","Slabo procjenjujemo što na nas utječe: birači, vozači i studenti u knjizi griješili su o sebi.","Bez vanjskog pritiska pravila lakše prihvaćamo kao svoja.","Ljudi u gužvi češće su nesigurni nego ravnodušni.","Rijetkost povećava želju, ali ne i kvalitetu."]
+};
+
+const PROVJERA = ["Bih li pristao ili pristala da mi prije toga ništa nisu dali?","Bih li, znajući ovo što sad znam, opet isto odlučio ili odlučila?","Je li dokaz da „svi to rade” stvaran?","Sviđa li mi se ponuda ili osoba koja je nudi?","Je li to stručnjak baš za ovo i što dobiva mojim pristankom?","Žuri li mi se stvarno ili me netko požuruje?","S čime uspoređujem cijenu i tko je odabrao tu usporedbu?"];
+
+const $=s=>document.querySelector(s), v=$('#v');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const c=s=>s.replace(/ ?\[(\d[\d–, ]*)\]/g,' <span class="str">(str. $1)</span>');
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const CILJ={posao:'Posao i prodaja',obrana:'Obrana od manipulacije',znatizelja:'Opća znatiželja'};
+const DUB={A:'Kratko',B:'Srednje',C:'Detaljno'};
+const KEY='utjecaj-vodic';
+let S={cilj:'znatizelja',dub:'B',done:[],bilj:{},zad:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ul=a=>'<ul class="txt">'+a.map(x=>`<li>${c(x)}</li>`).join('')+'</ul>';
+const cur=()=>{const m=location.hash.match(/^#p(\d)$/);return m?+m[1]:null};
+const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
+const say=t=>{$('#msg').textContent=t};
+
+function nav(){
+  const n=cur(),h=location.hash.slice(1);
+  $('nav').innerHTML='<button class="brand" data-go="pocetak">Utjecaj</button><ol>'+POGLAVLJA.map((p,i)=>`<li><button data-go="p${i}" class="${S.done.includes(i)?'done':''}" ${n===i?'aria-current="page"':''} aria-label="${i}. ${p.t}${S.done.includes(i)?', obrađeno':''}"><span class="num">${S.done.includes(i)?'✓':i}</span><span class="nm">${p.t}</span></button></li>`).join('')+'</ol><ul>'+[['kviz','Kviz'],['pojmovi','Pojmovi'],['sve','Cijela knjiga ukratko'],['kraj','Završni pregled']].map(([k,t])=>`<li><button data-go="${k}" ${h===k?'aria-current="page"':''}>${t}</button></li>`).join('')+'</ul>';
+}
+const press=(o,cur,k)=>Object.entries(o).map(([a,t])=>`<button data-${k}="${a}" aria-pressed="${a===cur}">${t}</button>`).join('');
+
+function pocetak(){
+  const next=S.zad??0;
+  v.innerHTML=`<h1 tabindex="-1">Utjecaj: psihologija uvjeravanja</h1><p class="meta">Robert B. Cialdini, <i lang="en">Influence: The Psychology of Persuasion</i></p>
+  <p class="lead">Knjiga objašnjava zašto ljudima kažemo „da” i kad to ne želimo. Cialdini je tajne uvjeravanja učio iznutra, među prodavačima i oglašivačima, i sveo ih na šest načela. Za svako pokazuje kako djeluje i kako se obraniti.</p>
+  <h2>Zašto te knjiga zanima?</h2><div class="choice">${press(CILJ,S.cilj,'cilj').replace(/<button/g,'<button class="btn"')}</div>
+  <h2>Koliko detaljno?</h2><div class="choice"><div class="seg">${press(DUB,S.dub,'dub')}</div></div>
+  <p><button class="btn main" data-go="p${next}">${S.zad==null?'Kreni s uvodom':'Nastavi: '+POGLAVLJA[next].t}</button></p>
+  <h2>Karta knjige</h2><ol class="map">${POGLAVLJA.map((p,i)=>`<li><button data-go="p${i}"><span class="num">${i}</span><span><strong>${p.t}</strong>${p.red}</span><span class="st">${S.done.includes(i)?'obrađeno':'str. '+p.p}</span></button></li>`).join('')}</ol>
+  <p class="meta" style="margin-top:1.5em">Neslužbeni sažetak za učenje, nije povezan s autorom ni izdavačem. Brojevi stranica odnose se na PDF izdanje od 279 stranica i mogu se razlikovati od tvog izdanja. Napredak i bilješke spremaju se samo u ovom pregledniku.</p>`;
+}
+
+let exi={};
+function poglavlje(n){
+  const p=POGLAVLJA[n],d=S.dub; S.zad=n; save();
+  const pr=d==='A'?p.primjeri.slice(0,1):p.primjeri;
+  let h=`<h2>Kako djeluje</h2>`+(d==='A'?p.kako.slice(0,1):p.kako).map(x=>`<p>${c(x)}</p>`).join('');
+  if(pr.length)h+=`<h2>${pr.length>1?'Najbolji primjeri':'Najbolji primjer'}</h2>`+pr.map(x=>`<h3>${x.t}</h3><p>${c(x.d)}</p>`).join('');
+  if(d!=='A'&&p.taktike.length)h+=`<h2>Kako to koriste na nama</h2>`+ul(p.taktike);
+  if(p.obrana.length)h+=`<h2>Kako se obraniti</h2>`+ul(p.obrana);
+  if(d==='C'&&p.dublje.length)h+=`<h2>Još dublje</h2>`+p.dublje.map(x=>`<h3>${x.t}</h3><p>${c(x.d)}</p>`).join('');
+  if(d!=='A')h+=`<h2>Za tebe: ${CILJ[S.cilj].toLowerCase()}</h2><p>${c(p.tebe[S.cilj])}</p>`;
+  if(p.napomena&&d!=='A')h+=`<p class="meta">${c(p.napomena)}</p>`;
+  const min=Math.max(1,Math.round((p.bit+h).replace(/<[^>]+>/g,' ').split(/\s+/).length/190));
+  const ex=p.vjezba, op=ex.o?mix(ex.o):null; exi={n,op,izv:exi.n===n?exi.izv:0};
+  v.innerHTML=`<h1 tabindex="-1">${p.t}</h1><p class="meta"><span lang="en">${p.en}</span>, PDF str. ${p.p}, oko ${min} min čitanja</p>
+  <div class="seg" role="group" aria-label="Dubina">${press(DUB,d,'dub')}</div>
+  <p class="lead" style="margin-top:1.2em">${c(p.bit)}</p>${h}
+  <p class="key">${p.zapamti}</p>
+  <section class="box"><h2>Tvoj red</h2><p>${ex.q}</p>
+  ${op?`<div class="opts">${op.map((o,i)=>`<button data-ex="${i}">${o.t}</button>`).join('')}</div><div class="fb" id="exf" aria-live="polite"></div>`:''}
+  <label for="nb">${op?'Gdje se to dogodilo tebi?':'Tvoj odgovor'}</label><textarea id="nb" placeholder="Pojavit će se u završnom pregledu."></textarea></section>
+  <section id="izv" aria-live="polite"></section>
+  <div class="row"><button class="btn main" data-cmd="dalje">${n<8?'Dalje: '+POGLAVLJA[n+1].t:'Završni pregled'}</button><button class="btn" data-cmd="dublje">Dublje</button><button class="btn" data-cmd="primjer">Novi primjer</button><button class="btn" data-cmd="kviz">Kviz</button></div>`;
+  const t=$('#nb');t.value=S.bilj[n]||'';t.oninput=()=>{S.bilj[n]=t.value;save()};
+}
+function primjer(){const n=cur();if(n==null)return say('Prvo otvori neko poglavlje.');const a=POGLAVLJA[n].izvan,i=exi.izv++;
+  if(i>=a.length&&a.length)say('To su svi primjeri za ovo poglavlje, krećem ispočetka.');
+  $('#izv').innerHTML=`<h2>Primjer iz svakodnevice</h2><p>${a[i%a.length]}</p><p class="meta">Izvan knjige</p>`;$('#izv').scrollIntoView({block:'center'})}
+
+let K=null;
+function kviz(){
+  const n=S.zad, src=[...new Set([...S.done,...(n!=null?[n]:[])])];
+  if(!src.length){v.innerHTML=`<h1 tabindex="-1">Kviz</h1><p>Kviz pita samo ono što je već obrađeno. Otvori prvo jedno poglavlje.</p><button class="btn main" data-go="p0">Kreni s uvodom</button>`;return}
+  const all=mix(src.flatMap(i=>POGLAVLJA[i].kviz.map(q=>({...q,n:i}))));
+  K={q:all.slice(0,5),i:0,ok:0};pitanje();
+}
+function pitanje(){
+  const q=K.q[K.i];
+  if(!q){v.innerHTML=`<h1 tabindex="-1">${K.ok} od ${K.q.length} točno</h1><p>${K.ok===K.q.length?'Sve točno. Gradivo sjedi.':'Za pogrešne odgovore vrijedi se vratiti na poglavlje i pročitati ga kratko.'}</p><div class="row"><button class="btn main" data-newq>Novi kviz</button><button class="btn" data-go="p${S.zad??0}">Natrag na poglavlje</button></div>`;$('h1').focus();return}
+  K.op=mix(q.o);
+  v.innerHTML=`<h1 tabindex="-1">Kviz</h1><p class="meta">Pitanje ${K.i+1} od ${K.q.length}, ${POGLAVLJA[q.n].t}</p><p class="lead">${q.q}</p><div class="opts">${K.op.map((o,i)=>`<button data-kv="${i}">${o}</button>`).join('')}</div><div class="fb" id="kvf" aria-live="polite"></div>`;
+}
+function pojmovi(f){
+  const t=f?POJMOVI.filter(x=>norm(x[0]+' '+x[1]).includes(norm(f))):POJMOVI;
+  v.innerHTML=`<h1 tabindex="-1">Pojmovi</h1>${f?`<p class="meta">${t.length?'Rezultat za':'Nema pojma'} „${esc(f)}”. <button class="btn" data-go="pojmovi">Prikaži sve</button></p>`:''}`+(t.length?t:[]).map(x=>`<h3>${x[0]} <span class="str" lang="en">(${x[1]})</span></h3><p>${x[2]} <button class="btn" style="padding:1px 10px;font-size:.85rem" data-go="p${x[3]}">Poglavlje ${x[3]}</button></p>`).join('');
+}
+function sve(){
+  v.innerHTML=`<h1 tabindex="-1">Cijela knjiga ukratko</h1>`+POGLAVLJA.map((p,i)=>`<h2>${i}. ${p.t}</h2><p>${c(p.bit)}</p><p><b>${p.zapamti}</b></p>`).join('')+`<div class="row"><button class="btn main" data-go="kraj">Završni pregled</button><button class="btn" data-print>Ispiši</button></div>`;
+}
+function kraj(){
+  const miss=POGLAVLJA.map((p,i)=>i).filter(i=>!S.done.includes(i)), b=Object.entries(S.bilj).filter(x=>x[1].trim());
+  v.innerHTML=`<h1 tabindex="-1">Završni pregled</h1>${miss.length?`<p class="meta">Još nije obrađeno: ${miss.map(i=>POGLAVLJA[i].t).join(', ')}.</p>`:'<p class="meta">Sva poglavlja su obrađena.</p>'}
+  <h2>Šest principa</h2><div class="tw" tabindex="0"><table><thead><tr><th>Princip</th><th>Okidač</th><th>Tipična taktika</th><th>Obrana</th></tr></thead><tbody>${PRINCIPI.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>
+  <h2>Pet pouka: ${CILJ[S.cilj].toLowerCase()}</h2>${ul(POUKE[S.cilj])}
+  <h2>Prije nego što kažeš „da”</h2>${ul(PROVJERA)}
+  ${b.length?`<h2>Tvoje bilješke</h2>`+b.map(([n,t])=>`<h3>${POGLAVLJA[n].t}</h3><p style="white-space:pre-wrap">${esc(t)}</p>`).join(''):''}
+  <div class="row"><button class="btn main" data-print>Ispiši ili spremi kao PDF</button><button class="btn" data-go="kviz">Kviz</button></div>`;
+}
+let term='';
+function render(){
+  const h=location.hash.slice(1),n=cur();say('');
+  if(n!=null&&n<9)poglavlje(n);else if(h==='kviz')kviz();else if(h==='pojmovi'){pojmovi(term);term=''}else if(h==='sve')sve();else if(h==='kraj')kraj();else pocetak();
+  nav();scrollTo(0,0);const t=v.querySelector('h1');if(t)t.focus({preventScroll:true});
+}
+const norm=s=>s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+function setDub(x){S.dub=x;save();const y=scrollY,p=cur();if(p!=null){poglavlje(p);scrollTo(0,y)}else pocetak()}
+function cmd(raw){
+  const s=norm(raw),n=cur();let m;
+  if(!s)return;
+  if(/^(dalje|sljedece|nastavi)/.test(s)){
+    if(n==null)return go('p'+(S.zad??0));
+    if(!S.done.includes(n))S.done.push(n);save();return go(n<8?'p'+(n+1):'kraj')}
+  if(/^(krace|dublje|detaljnije)/.test(s)){
+    if(n==null)return say('Prvo otvori neko poglavlje.');
+    const L=['A','B','C'],i=L.indexOf(S.dub)+(s.startsWith('krace')?-1:1);
+    if(i<0)return say('Ovo je već najkraća verzija.');if(i>2)return say('Ovo je već najdetaljnija verzija.');
+    setDub(L[i]);scrollTo(0,0);return say('Prikazano: '+DUB[L[i]].toLowerCase()+'.')}
+  if(/^primjer/.test(s)){say('');return primjer()}
+  if(m=s.match(/^objasni\s+(.+)/)){term=raw.trim().replace(/^\S+\s+/,'');return go('pojmovi')}
+  if(/^(objasni|pojmovi)/.test(s))return go('pojmovi');
+  if(/^kviz/.test(s))return go('kviz');
+  if(m=s.match(/^(?:skoci\s*(?:na\s*)?)?(\d+)$/))return +m[1]<9?go('p'+m[1]):say('Poglavlja idu od 0 do 8.');
+  if(/^(gdje sam|pocetak|karta)/.test(s))return go('pocetak');
+  if(/^sve$/.test(s))return go('sve');
+  if(/^kraj/.test(s))return go('kraj');
+  if(/^kreni/.test(s))return go('p0');
+  say('Ne poznajem tu naredbu. Probaj: dalje, kraće, dublje, primjer, objasni [pojam], kviz, skoči [broj], gdje sam, sve, kraj.');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.go)go(D.go);else if(D.cmd)cmd(D.cmd);
+  else if(D.cilj){S.cilj=D.cilj;save();const y=scrollY;pocetak();scrollTo(0,y);v.querySelector(`[data-cilj=${D.cilj}]`).focus()}
+  else if(D.dub){setDub(D.dub);v.querySelector(`[data-dub=${D.dub}]`).focus({preventScroll:true})}
+  else if(D.ex){const ok=POGLAVLJA[exi.n].vjezba.o[0],o=exi.op[D.ex];v.querySelectorAll('[data-ex]').forEach(x=>x.className='');b.className=o===ok?'ok':'bad';$('#exf').innerHTML=`<p>${o===ok?'<b class="g">Dobro.</b> ':'<b class="b">Ne baš.</b> '}${c(o.f.replace(/^Točno[.,:]\s*(.)/,(_,a)=>a.toUpperCase()))}${o===ok?'':' Probaj drugi odgovor.'}</p>`}
+  else if(D.kv){const q=K.q[K.i],a=K.op[D.kv],ok=a===q.o[0];if(ok)K.ok++;v.querySelectorAll('[data-kv]').forEach((x,i)=>{x.disabled=true;if(K.op[i]===q.o[0])x.className='ok'});if(!ok)b.className='bad';$('#kvf').innerHTML=`<p>${ok?'<b class="g">Točno.</b>':'<b class="b">Netočno.</b>'} ${c(q.f)}</p><button class="btn main" data-kn>${K.i+1<K.q.length?'Sljedeće pitanje':'Rezultat'}</button>`;$('[data-kn]').focus()}
+  else if('kn' in D){K.i++;pitanje();scrollTo(0,0)}
+  else if('newq' in D)kviz();
+  else if('print' in D)print();
+});
+$('#cf').onsubmit=e=>{e.preventDefault();const i=$('#ci'),t=i.value;i.value='';cmd(t)};
+addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
